@@ -63,6 +63,18 @@ const server = http.createServer((req, res) => {
   });
 });
 
+server.on('error', (err) => {
+  if (err.code === 'EADDRINUSE') {
+    console.log(`El servidor TechSolutions ya se encuentra activo en http://localhost:${PORT}`);
+    process.exit(0);
+  }
+  console.error('Error al iniciar el servidor:', err.message);
+  process.exit(1);
+});
+
 server.listen(PORT, '0.0.0.0', () => {
-  console.log(`Servidor TechSolutions activo en http://localhost:${PORT}`);
+  console.log('========================================================');
+  console.log(`  Servidor TechSolutions activo en http://localhost:${PORT}`);
+  console.log('  Mantén esta terminal abierta o haz Ctrl+Clic en el link.');
+  console.log('========================================================');
 });

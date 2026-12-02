@@ -108,31 +108,26 @@ TechSolutions – Evaluación Final/
 
 ## 🛠️ Guía de Instalación y Ejecución
 
-### Opción 1: Ejecutar el Prototipo Web Interactivo (Recomendado para revisión rápida)
-1. Abrir la carpeta del proyecto en Windows Explorer.
-2. Hacer doble clic sobre `ejecutar_prototipo.bat` o abrir directamente `prototipo_interactivo/index.html` en cualquier navegador web moderno (Chrome, Edge, Firefox).
-3. Podrás interactuar con los 11 módulos, probar el catálogo con iterador, la alerta de stock Observer, el pago desacoplado con Adapter y el botón **Deshacer (Undo)** con Memento.
+### Opción 1: Ejecutar desde Visual Studio Code o Navegador (Recomendado)
+Este equipo ya cuenta con **Node.js** instalado, por lo que puedes iniciar la plataforma al instante sin instalar nada adicional:
 
-### Opción 2: Compilar y Ejecutar Pruebas con Java y Maven
-1. Asegurarse de tener instalado **JDK 17** o superior y **Apache Maven 3.8+**.
-2. Abrir una terminal en la carpeta `backend_java`:
+1. Abre la carpeta del proyecto en **Visual Studio Code**.
+2. Abre la terminal integrada con **`Ctrl + ñ`** (o menú **Terminal > New Terminal**).
+3. Inicia el servidor web local ejecutando:
    ```bash
-   cd backend_java
+   npm start
    ```
-3. Compilar el código y ejecutar la suite de pruebas unitarias:
-   ```bash
-   mvn clean test
-   ```
-4. Iniciar la aplicación web en Spring Boot:
-   ```bash
-   mvn spring-boot:run
-   ```
+   *(O directamente `node servidor_local.js`)*.
+4. Haz **`Ctrl + Clic`** sobre el enlace **`http://localhost:3000`** que aparece en la terminal (o ejecuta `.\abrir_en_navegador.bat`).
+5. *Alternativa sin terminal:* Haz doble clic en `ejecutar_prototipo.bat` o abre directamente `prototipo_interactivo/index.html` en Chrome/Edge.
 
-### Opción 3: Ejecutar la Suite de Pruebas Unitarias Nativas
-El proyecto incluye un ejecutor nativo para verificar inmediatamente el comportamiento de todos los patrones sin requerir dependencias externas:
+### Opción 2: Ejecutar la Suite de Pruebas Unitarias Nativas (Node.js)
+Verifica inmediatamente los 7 patrones GoF y los patrones GRASP ejecutando en la terminal de VS Code:
 ```bash
-node --test runnable_unit_tests.test.js
+npm test
 ```
+*(O directamente `node --test runnable_unit_tests.test.js` o doble clic en `ejecutar_pruebas.bat`)*.
+
 **Resultado de ejecución:**
 ```text
 ✔ 1. Patron Adapter (RF1, RF2) (4 tests pass)
@@ -144,6 +139,22 @@ node --test runnable_unit_tests.test.js
 ✔ 7. Patrones GRASP (Controller, Expert, Creator) (3 tests pass)
 Total: 22 tests passing (100% de éxito, 0 fallos).
 ```
+
+### Opción 3: Compilar y Ejecutar el Backend Java Spring Boot (Requiere JDK 17 + Maven)
+> **Nota:** Si ejecutas `mvn` en esta PC sin haber instalado Java JDK 17 y Apache Maven previamente, Windows mostrará el error *"mvn no se reconoce..."*. Si deseas correr el backend Java:
+1. Instala **JDK 17** (Eclipse Temurin / Oracle) y **Apache Maven 3.8+**.
+2. Abre una terminal en la carpeta `backend_java`:
+   ```bash
+   cd backend_java
+   ```
+3. Compila el código y ejecuta las pruebas JUnit 5:
+   ```bash
+   mvn clean test
+   ```
+4. Inicia la aplicación Spring Boot:
+   ```bash
+   mvn spring-boot:run
+   ```
 
 ---
 

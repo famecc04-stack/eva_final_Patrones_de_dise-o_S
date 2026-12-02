@@ -1,4 +1,11 @@
 {
+  "name": "techsolutions-evaluacion-final",
+  "version": "1.0.0",
+  "description": "TechSolutions S.A. - Plataforma de Gestión Empresarial Integral (Zegel)",
+  "scripts": {
+    "start": "node servidor_local.js",
+    "test": "node --test runnable_unit_tests.test.js"
+  },
   "dependencies": {
     "docx": "^9.15.4"
   }
